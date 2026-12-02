@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!-- Tez en mode local dins de HiveServer2 (sense AM a YARN ni LLAP) -->
+<configuration>
+  <property><name>tez.local.mode</name><value>true</value></property>
+  <property><name>tez.ignore.lib.uris</name><value>true</value></property>
+  <property><name>tez.am.disable.client-version-check</name><value>true</value></property>
+  <property><name>tez.am.tez-ui.webservice.enable</name><value>false</value></property>
+  <property><name>tez.runtime.optimize.local.fetch</name><value>true</value></property>
+</configuration>

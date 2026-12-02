@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!-- Compartit per metastore, hiveserver2 i Spark -->
+<configuration>
+  <!-- Metastore: base de dades Derby persistent al volum "metastore" -->
+  <property><name>javax.jdo.option.ConnectionURL</name>
+    <value>jdbc:derby:;databaseName=/opt/hive/data/metastore_db;create=true</value></property>
+  <property><name>javax.jdo.option.ConnectionDriverName</name><value>org.apache.derby.iapi.jdbc.AutoloadedDriver</value></property>
+  <property><name>metastore.warehouse.dir</name><value>hdfs://namenode:9000/user/hive/warehouse</value></property>
+  <property><name>hive.metastore.warehouse.dir</name><value>hdfs://namenode:9000/user/hive/warehouse</value></property>
+  <property><name>metastore.metastore.event.db.notification.api.auth</name><value>false</value></property>
+  <property><name>hive.metastore.event.db.notification.api.auth</name><value>false</value></property>
+
+  <!-- Motor d'execució: Tez en mode local dins de HiveServer2 (consumeix poca memòria) -->
+  <property><name>hive.execution.engine</name><value>tez</value></property>
+  <property><name>tez.local.mode</name><value>true</value></property>
+  <property><name>mapreduce.framework.name</name><value>local</value></property>
+  <property><name>tez.runtime.optimize.local.fetch</name><value>true</value></property>
+  <property><name>hive.exec.submit.local.task.via.child</name><value>false</value></property>
+  <property><name>hive.tez.exec.inplace.progress</name><value>false</value></property>
+  <property><name>hive.exec.scratchdir</name><value>/tmp/hive</value></property>
+  <property><name>hive.user.install.directory</name><value>/tmp/hive-install</value></property>
+
+  <!-- Taules gestionades NO transaccionals, perquè Spark les pugui llegir i escriure -->
+  <property><name>hive.support.concurrency</name><value>false</value></property>
+  <property><name>hive.txn.manager</name><value>org.apache.hadoop.hive.ql.lockmgr.DummyTxnManager</value></property>
+  <property><name>hive.create.as.acid</name><value>false</value></property>
+  <property><name>hive.create.as.insert.only</name><value>false</value></property>
+  <property><name>metastore.create.as.acid</name><value>false</value></property>
+  <property><name>hive.strict.managed.tables</name><value>false</value></property>
+
+  <!-- HiveServer2 -->
+  <property><name>hive.server2.enable.doAs</name><value>false</value></property>
+  <property><name>hive.server2.thrift.bind.host</name><value>0.0.0.0</value></property>
+  <property><name>hive.server2.webui.host</name><value>0.0.0.0</value></property>
+</configuration>
